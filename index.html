@@ -1,600 +1,203 @@
-<title>みんなの検証数</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<title>12月仮説検証CP チーム対抗戦</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
-/* 11月仮説検証キャンペーンCRのトンマナ（淡いピンクの水彩地・半透明の虹色クリスタル・コーラルの差し色）。
-   1画面目＝340個の宝石の山。実施1本につき1粒が光る／2画面目＝15個のガラス瓶。実施1本につき1粒たまり、28粒で満杯。
-   冒頭=ピンク／構成=ブルー／企画=グリーンは診断チャートと同じ。明るい1テーマで完結 */
-:root {
-  --bg: #fdf3f6;
-  --ink: #20202a;
-  --ink-sub: #6a6573;
-  --coral: #f0506e;
-  --coral-deep: #d63a5a;
-  --card: #ffffffcc;
-  --line: #f3d6de;
-  --pink: #f0607f;
-  --blue: #2f93e0;
-  --green: #4bb04a;
-  --font-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background:
-    radial-gradient(60% 34% at 8% 3%, #ffd9e6 0, transparent 70%),
-    radial-gradient(50% 30% at 96% 8%, #d9e9ff 0, transparent 70%),
-    radial-gradient(60% 26% at 70% 96%, #fff0c9 0, transparent 70%),
-    var(--bg);
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.55;
-  padding-block: 16px 40px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.wrap { max-width: 640px; margin: 0 auto; display: grid; gap: 26px; }
-.wrap > * { min-width: 0; }
-
-/* ヘッダー */
-.brand { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 900; font-size: 13px; }
-.brand .tag { background: var(--coral); color: #fff; border-radius: 999px; padding: 2px 11px; font-size: 12px; }
-h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 6.4vw, 34px); line-height: 1.2; margin: 6px 0 0; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--coral); }
-.asof { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--ink-sub); font-size: 12.5px; font-weight: 700; margin-top: 2px; }
-.asof .demo { border: 1.5px dashed var(--coral); color: var(--coral-deep); border-radius: 999px; padding: 0 9px; font-size: 11.5px; }
-
-/* 1画面目：宝石の山 */
-.hero { display: grid; justify-items: center; gap: 4px; text-align: center; }
-.score { display: flex; align-items: baseline; justify-content: center; gap: 6px; line-height: 1; }
-.score .num { font-family: var(--font-display); font-weight: 800; font-size: clamp(60px, 18vw, 88px); color: var(--coral); font-variant-numeric: tabular-nums; }
-.score .of { font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 7vw, 34px); color: var(--ink); font-variant-numeric: tabular-nums; }
-.score .of small { font-family: var(--font-body); font-size: 15px; font-weight: 900; margin-left: 2px; }
-.remain { font-weight: 900; font-size: 14px; color: var(--ink-sub); }
-.remain b { color: var(--coral-deep); font-variant-numeric: tabular-nums; }
-.illu { width: 100%; max-width: 640px; height: auto; display: block; overflow: hidden; border-radius: 22px; margin-top: 4px; box-shadow: 0 14px 40px #c9a8f544; background: #fff; }
-.cap { margin: 0; color: var(--ink-sub); font-size: 12.5px; font-weight: 700; }
-.chip { display: inline-flex; gap: 8px; align-items: baseline; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 14px; font-size: 13px; font-weight: 700; color: var(--ink-sub); }
-.chip b { font-family: var(--font-display); font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
-
-/* キャンペーン概要：実施数を見たあと、そのまま参加方法を理解できる順序にする */
-.campaign-overview { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 20px; box-shadow: 0 6px 24px #f0506e14; }
-.campaign-overview h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.35; margin: 0; }
-.campaign-lead { display: grid; gap: 6px; margin: 10px 0 0; }
-.campaign-lead p { margin: 0; font-size: 15px; line-height: 1.7; }
-.campaign-lead strong { color: var(--coral-deep); }
-.campaign-parts { display: grid; gap: 0; margin-top: 20px; }
-.campaign-part { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
-.campaign-part:first-child { margin-top: 0; }
-.campaign-part h3 { margin: 0 0 10px; color: var(--coral-deep); font-size: 16px; line-height: 1.5; }
-.campaign-part ol, .campaign-part ul { margin: 0; padding-left: 1.45em; display: grid; gap: 8px; }
-.campaign-part li { padding-left: 3px; font-size: 14px; line-height: 1.65; }
-.campaign-part li::marker { color: var(--coral); font-weight: 900; }
-.campaign-part strong { font-weight: 900; }
-.campaign-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 24px; margin-top: 4px; }
-.campaign-flow-step { position: relative; display: grid; justify-items: center; align-content: start; gap: 7px; min-width: 0; text-align: center; }
-.campaign-flow-step:not(:last-child)::after { content: ""; position: absolute; top: 75px; right: -19px; width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 12px solid #8b898d; }
-.campaign-flow-number { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--coral); color: #fff; font-family: var(--font-display); font-size: 25px; font-weight: 800; line-height: 1; }
-.campaign-flow-step h4 { display: grid; place-items: center; min-height: 44px; margin: 0; color: var(--ink); font-size: 15px; line-height: 1.4; }
-.campaign-flow-icon { width: 74px; height: 62px; color: #171d3b; overflow: visible; }
-.campaign-flow-icon .accent { color: var(--coral); }
-.campaign-flow-note { margin: 0; color: var(--ink-sub); font-size: 11px; font-weight: 700; line-height: 1.45; }
-@media (max-width: 420px) {
-  .campaign-overview { padding: 20px 16px; }
-  .campaign-overview h2 { font-size: 22px; }
-  .campaign-flow { grid-template-columns: 1fr; gap: 24px; }
-  .campaign-flow-step { grid-template-columns: 46px 1fr 82px; grid-template-rows: auto auto; justify-items: start; align-items: center; gap: 2px 10px; text-align: left; }
-  .campaign-flow-step:not(:last-child)::after { top: auto; right: auto; bottom: -19px; left: 16px; border-top: 10px solid #8b898d; border-right: 8px solid transparent; border-left: 8px solid transparent; border-bottom: 0; }
-  .campaign-flow-number { grid-row: 1 / 3; width: 38px; height: 38px; font-size: 22px; }
-  .campaign-flow-step h4 { display: block; min-height: 0; font-size: 15px; }
-  .campaign-flow-step .wide-break { display: none; }
-  .campaign-flow-icon { grid-column: 3; grid-row: 1 / 3; width: 70px; height: 58px; justify-self: end; }
-  .campaign-flow-note { grid-column: 2; grid-row: 2; }
-}
-
-/* 2画面目：15個のガラス瓶 */
-.sec-head { display: grid; gap: 2px; }
-.sec-head h2 { font-family: var(--font-display); font-weight: 800; font-size: 24px; margin: 0; }
-.sec-head p { margin: 0; color: var(--ink-sub); font-size: 13px; font-weight: 700; }
-.panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px 10px 14px; box-shadow: 0 6px 24px #f0506e14; }
-.cols { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 3px; align-items: end; }
-.col { display: grid; gap: 4px; justify-items: center; }
-.col .n { font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 1; font-variant-numeric: tabular-nums; }
-.col .n.zero { color: #b9a9b1; }
-.col svg { width: 100%; height: auto; display: block; overflow: visible; }
-.col .no { font-size: 11px; font-weight: 900; color: var(--ink-sub); font-variant-numeric: tabular-nums; }
-.col.g-pink .n:not(.zero) { color: var(--pink); }
-.col.g-blue .n:not(.zero) { color: var(--blue); }
-.col.g-green .n:not(.zero) { color: var(--green); }
-.tags { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 3px; margin-top: 6px; }
-.tags span { grid-column: span var(--span); text-align: center; font-weight: 900; font-size: 12px; color: #fff; border-radius: 8px; padding: 1px 0; white-space: nowrap; }
-.tags .g-pink { background: var(--pink); }
-.tags .g-blue { background: var(--blue); }
-.tags .g-green { background: var(--green); }
-.vacant { margin: 10px 0 0; background: #fff; border: 1.5px solid var(--coral); border-radius: 14px; padding: 9px 12px; font-size: 13.5px; font-weight: 700; }
-.vacant b { color: var(--coral-deep); }
-
-/* 凡例 */
-.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.legend li { display: flex; gap: 10px; align-items: center; background: #ffffffd9; border-radius: 12px; padding: 8px 12px; font-size: 13.5px; font-weight: 700; }
-.legend .no { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-weight: 900; font-size: 12.5px; display: grid; place-items: center; }
-.legend .txt { flex: 1; min-width: 0; line-height: 1.4; }
-.legend .c { flex: none; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--ink-sub); }
-.legend .c b { font-family: var(--font-display); font-size: 18px; color: var(--ink); }
-.legend .zero .c b { color: #b9a9b1; }
-.legend .new-badge { flex: none; display: inline-grid; place-items: center; min-height: 20px; padding: 2px 7px; border-radius: 999px; background: var(--coral); color: #fff; font-size: 9px; font-weight: 900; letter-spacing: .06em; line-height: 1; }
-@media (max-width: 420px) {
-  .cols, .tags { gap: 2px; }
-  .col .n { font-size: 14px; }
-  .col .no { font-size: 9px; }
-  .tags span { font-size: 9px; }
-  .legend li { gap: 7px; padding-inline: 9px; }
-  .legend .new-badge { padding-inline: 5px; font-size: 8px; }
-}
-
-.cta-group { display: grid; gap: 12px; }
-.cta { display: block; text-align: center; text-decoration: none; background: var(--coral); color: #fff; font-weight: 900; font-size: 17px; padding: 16px 18px; border-radius: 16px; box-shadow: 0 8px 20px #f0506e40; }
-.cta:focus-visible, .cta:hover { background: var(--coral-deep); outline: 3px solid #fff; outline-offset: -6px; }
-.cta-achievement { background: #fff; color: var(--coral-deep); border: 2px solid var(--coral); box-shadow: 0 8px 20px #f0506e24; }
-.cta-achievement:focus-visible, .cta-achievement:hover { background: #fff0f4; outline-color: var(--coral-deep); }
-.foot { text-align: center; color: var(--ink-sub); font-size: 12.5px; font-weight: 700; margin: 0; }
-
-/* 宝石が1粒ずつ現れる */
-.pop { transform-box: fill-box; transform-origin: center; animation: pop .55s cubic-bezier(.2,.9,.3,1.3) both; }
-@keyframes pop { from { opacity: 0; transform: scale(.15); } to { opacity: 1; transform: scale(1); } }
-.twinkle { transform-box: fill-box; transform-origin: center; opacity: 0; animation: twinkle 1.2s ease-in-out 1 both; }
-@keyframes twinkle { 0%, 100% { opacity: 0; } 45% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .pop, .twinkle { animation: none; } }
-
-/* 添付の告知画像から、進捗へ一度だけつなぐ。読み込み失敗時も閉じる。 */
-.intro { position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:#fff7fa; overflow:hidden; transition:opacity .65s ease,visibility .65s; }
-.intro::before { content:""; position:absolute; inset:-8%; background:url("intro-background.png") center/cover no-repeat; }
-.intro img { position:relative; width:min(100%,1000px); height:auto; max-height:92dvh; object-fit:contain; mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent); mask-composite:intersect; animation:intro-drift 1.8s ease-out both; }
-.intro.done { opacity:0; visibility:hidden; pointer-events:none; }
-@keyframes intro-drift { from { opacity:0; transform:translateY(14px) scale(.97); } 35% { opacity:1; } to { opacity:1; transform:translateY(0) scale(1); } }
-body.introducing .pop, body.introducing .twinkle { animation-play-state:paused; }
-body.introducing { overflow:hidden; }
-@media(prefers-reduced-motion:reduce) { .intro { display:none; } .intro img,.twinkle { animation:none; } body.introducing { overflow:auto; } }
-/* 到達したごほうびの鍵を一度だけ開く。導入中は待機する。 */
-.reward-lock .shackle { transform-origin:-10px 0; }
-.milestone.reached .shackle { animation:reward-unlock .8s ease .25s both; }
-@keyframes reward-unlock { from { transform:translateY(0) rotate(0); } to { transform:translateY(-7px) rotate(-32deg); } }
-body.introducing .shackle { animation-play-state:paused; }
-@media(prefers-reduced-motion:reduce) { .milestone.reached .shackle { animation:none; transform:translateY(-7px) rotate(-32deg); } }
-
-.diagnosis{padding:24px 20px;border:1px solid #f1dce4;border-radius:20px;background:#fffafc;text-align:left}
-.diagnosis h2{margin:0 0 8px;font-size:22px}.diagnosis p{line-height:1.8;margin:8px 0;font-size:14px}
-.diag-step{font-size:12px;font-weight:700;color:#a15e79;letter-spacing:.06em}.diag-question{font-size:19px!important;font-weight:700;line-height:1.7!important}
-.diag-actions{display:flex;gap:12px;margin-top:20px}.diag-actions button{flex:1;min-height:48px;border:1px solid #d9b7c4;border-radius:12px;background:white;color:#5b4650;font:inherit;font-weight:700;cursor:pointer}.diag-actions button:first-child{background:#ef86a6;color:#fff;border-color:#ef86a6}
-.diag-back{border:0;background:transparent;color:#775e69;text-decoration:underline;padding:12px 0;font:inherit;font-size:13px;cursor:pointer}.diag-result{padding:16px;border-radius:12px;border-left:4px solid var(--diag-color,#ee86a6);background:white}.diag-number{font-weight:700;color:var(--diag-color,#c25b80)}
-@media(prefers-reduced-motion:no-preference){.diag-view{animation:diag-in .2s ease-out}@keyframes diag-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
-.diag-chart-link{display:block;margin-top:20px;padding:14px 16px;border:1px solid #d9b7c4;border-radius:12px;background:#fff;color:#775066;text-align:center;text-decoration:none;font-weight:700;font-size:15px}.diag-chart-link:hover{background:#fceef3}.diag-chart-link:focus-visible{outline:3px solid #c25b80;outline-offset:3px}
+/* layout: banner > totals > one illustrated tree hung with individual achievers > team ranking (tap = members) > patterns > rules */
+:root{color-scheme:dark;--red:#8c1d20;--red-deep:#6d1316;--green:#1f4a34;--green-hi:#2c6446;--cream:#f8efdc;--ink:#2a1a16;--sub:#7a6458;--gold:#e8c264;--berry:#a8252a;
+--disp:"Shippori Mincho B1","Hiragino Mincho ProN",serif;--body:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+*{box-sizing:border-box}
+body{background-color:var(--red);background-image:linear-gradient(45deg,#00000014 25%,transparent 25%,transparent 75%,#00000014 75%),linear-gradient(45deg,#00000014 25%,transparent 25%,transparent 75%,#00000014 75%);background-size:44px 44px;background-position:0 0,22px 22px;color:var(--cream);font-family:var(--body);font-size:15px;line-height:1.55;padding-block:12px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:620px;margin:0 auto;display:grid;gap:22px}
+.wrap>*{min-width:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.orn,.orn:focus,.orn:focus-visible,#tree,#tree *:focus{outline:none;-webkit-tap-highlight-color:transparent}
+.orn.sel,.orn:focus-visible{filter:drop-shadow(0 0 4px #fff3c4) drop-shadow(0 0 9px #ffd66b)}
+.orn.sel>circle[stroke],.orn:focus-visible>circle[stroke]{stroke:#ffd66b;stroke-width:3.5}
+.demo{border:1.5px dashed var(--gold);border-radius:12px;padding:10px 12px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.demo div{display:flex;gap:6px;flex-wrap:wrap}
+.demo button{background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:5px 12px;font-weight:900;font-size:12px}
+img.banner{display:block;width:100%;border-radius:14px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.totals div{background:var(--cream);color:var(--ink);border:2px solid var(--gold);border-radius:16px;padding:8px 4px;text-align:center}
+.totals span{display:block;font-size:11px;font-weight:900;color:var(--sub)}
+.totals b{font-family:var(--disp);font-size:34px;line-height:1.15;color:var(--berry);font-variant-numeric:tabular-nums}
+.totals small{font-weight:900;margin-left:2px}
+h2{font-family:var(--disp);font-size:23px;margin:0 0 4px;text-align:center;text-wrap:balance}
+.lead{margin:0 0 10px;text-align:center;font-size:12.5px;opacity:.9}
+.treebox{border:3px solid var(--gold);border-radius:22px;overflow:hidden;background:var(--red-deep)}
+svg{display:block;width:100%;height:auto}
+.orn{cursor:pointer}
+.orn text{font-family:var(--body);font-weight:900;text-anchor:middle;dominant-baseline:central}
+.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.new{animation:drop .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.new,.tw{animation:none}}
+#who{margin:8px 0 0;min-height:2.9em;background:var(--cream);color:var(--ink);border-radius:14px;padding:9px 14px;text-align:center;font-weight:900;font-size:13.5px}
+.rank{display:grid;gap:8px}
+.team{background:var(--cream);color:var(--ink);border-radius:14px;overflow:hidden}
+.team>button{width:100%;background:none;border:0;color:inherit}
+.row,.medal{display:grid;grid-template-columns:42px 1fr auto 12px;gap:10px;align-items:center;padding:9px 12px;text-align:left}
+.pos{font-family:var(--disp);font-size:16px;text-align:center;color:var(--sub)}
+.info{display:grid;gap:1px;min-width:0}
+.tn{font-weight:900;font-size:17px;color:var(--green)}
+.next{font-size:11.5px;font-weight:700;color:var(--sub)}
+.meter{display:block;height:6px;border-radius:99px;background:#e5d6bb;overflow:hidden;margin-top:3px}
+.meter span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--berry),#d9585c)}
+.crown{width:38px;height:29px;justify-self:center}
+.medal em{font-style:normal;font-weight:900;font-size:11.5px;color:var(--berry)}
+.team.p2{border:3px solid #c3ccd6;background:linear-gradient(100deg,#eef2f6,var(--cream) 60%)}
+.team.p3{border:3px solid #d99a6c;background:linear-gradient(100deg,#f6dcc6,var(--cream) 60%)}
+.team.p1{border:3px solid var(--gold);background:radial-gradient(circle at 50% 0,#fff3c4,var(--cream) 70%);box-shadow:0 0 22px #ffd66b80;overflow:visible;margin-top:14px;margin-bottom:6px}
+.champ{position:relative;display:grid;justify-items:center;gap:2px;padding:20px 12px 12px;text-align:center}
+.champ .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--berry);color:#fff;border:2px solid var(--gold);border-radius:99px;padding:1px 20px;font-family:var(--disp);font-size:15px}
+.champ .crown{width:64px;height:48px}
+.champ .tn{font-family:var(--disp);font-size:30px}
+.champ .cnt{font-size:54px;line-height:1.05}
+.champ .next{font-size:13px;color:var(--berry);font-weight:900}
+.stars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.stars span{display:inline-flex;max-width:100%;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;background:var(--green);color:var(--cream);border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.stars i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.more{font-size:12px;font-weight:900;color:var(--green);text-decoration:underline;margin-top:6px}
+.team.p1 .panel{border-radius:0 0 11px 11px}
+.cnt{font-family:var(--disp);font-size:24px;color:var(--berry);font-variant-numeric:tabular-nums}
+.cnt small{font-family:var(--body);font-size:12px;font-weight:900}
+.chev{color:var(--sub);font-weight:900;transition:transform .2s}
+.open .chev{transform:rotate(90deg)}
+.panel{background:var(--green);color:var(--cream);padding:12px}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px;text-align:center;font-size:11px;font-weight:700}
+.mini div{background:var(--green-hi);border-radius:10px;padding:6px 2px}
+.mini b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+ul.mem{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.mem li{display:grid;grid-template-columns:32px 1fr auto auto;gap:9px;align-items:center;padding:5px 4px}
+.mem li.off{opacity:.5}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--ink);font-size:12px}
+.mem .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hit{background:var(--gold);color:var(--ink);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900}
+.wk{font-size:11.5px;font-weight:900;color:#a9e4bd;min-width:52px;text-align:right}
+.card{background:var(--cream);color:var(--ink);border-radius:18px;padding:16px}
+.card h2{color:var(--berry)}
+.pat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pat li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-bottom:1px dashed #cbb79a;padding-bottom:7px;font-size:13.5px;font-weight:700}
+.pat b{color:var(--berry);font-family:var(--disp);font-size:18px;white-space:nowrap}
+details summary{cursor:pointer;font-weight:900;font-size:13px;color:var(--green);margin-top:10px}
+details ol{padding-left:22px;font-size:13px;margin:8px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px;font-weight:900;margin-bottom:12px}
+.steps div b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);margin:0 auto 5px;font-family:var(--disp)}
+.rules{margin:0;padding-left:20px;font-size:13.5px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta button{border:2px solid var(--gold);border-radius:999px;padding:13px 6px;font-weight:900;background:var(--gold);color:var(--ink)}
+.cta button+button{background:var(--green);color:var(--cream)}
+.note{text-align:center;font-size:12px;opacity:.9;min-height:1.6em;margin:0}
 </style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gemdefs">
-  <filter id="b8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
-  <linearGradient id="glow" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffa9c6"/><stop offset=".4" stop-color="#c9b0ff"/><stop offset=".7" stop-color="#8fd0ff"/><stop offset="1" stop-color="#ffe3a3"/></linearGradient>
-</defs></svg>
-
-<div class="intro" id="intro" aria-hidden="true"><img src="intro.png" alt=""></div>
-<div class="wrap">
-  <section class="hero" aria-label="全体の進捗">
-    <header style="justify-self: stretch; text-align: left">
-      <div class="brand"><span>SAKIYOMIスクール</span><span class="tag">目指せ1万×3回・運用定着グループ</span></div>
-      <h1>11月 仮説検証キャンペーン <em>みんなの検証数</em></h1>
-      <div class="asof"><span id="asof"></span></div>
-    </header>
-    <div class="score"><span class="num" id="total">0</span><span class="of">／<span id="goal">340</span><small>本</small></span></div>
-    <div class="remain">あと <b id="remain"></b> 本で、イラストが全部色づきます</div>
-    <svg class="illu" id="illu" viewBox="0 0 1541 1021" role="img" aria-label="実施数に応じて色づく宝石のイラスト"></svg>
-    <p class="cap">実施1本ごとに、宝石のかけら（全340個）が下から1つずつ色づきます</p>
-    <span class="chip">1万再生 <b id="tenk"></b> 本</span>
-  </section>
-
-  <section class="campaign-overview" aria-labelledby="campaign-overview-title">
-    <h2 id="campaign-overview-title">仮説検証キャンペーンの概要</h2>
-    <div class="campaign-lead">
-      <p>これまでの実績から、<strong>「1万再生を出した仮説」が12個</strong> 見つかりました。</p>
-      <p>その仮説を次の投稿で試してみましょう。</p>
-      <p><strong>申し込み不要。</strong> 投稿して報告するだけで参加できます。</p>
-    </div>
-    <div class="campaign-parts">
-      <section class="campaign-part" aria-labelledby="campaign-flow-title">
-        <h3 id="campaign-flow-title">参加の流れ</h3>
-        <div class="campaign-flow" role="list" aria-label="参加の流れ 4ステップ">
-          <div class="campaign-flow-step" role="listitem">
-            <span class="campaign-flow-number" aria-hidden="true">1</span>
-            <h4>診断で選ぶ</h4>
-            <svg class="campaign-flow-icon" viewBox="0 0 88 72" aria-hidden="true">
-              <rect x="13" y="7" width="49" height="60" rx="7" fill="#fff" stroke="currentColor" stroke-width="4"/>
-              <path d="m23 23 5 5 9-10M23 42l5 5 9-10M42 24h11M42 43h9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path class="accent" d="m57 55 19-19 7 7-19 19-10 3Z" fill="currentColor"/>
-              <path d="m57 55 19-19 7 7-19 19-10 3Z" fill="none" stroke="#171d3b" stroke-width="3" stroke-linejoin="round"/>
-            </svg>
-            <p class="campaign-flow-note">改善策を1つ決める</p>
-          </div>
-          <div class="campaign-flow-step" role="listitem">
-            <span class="campaign-flow-number" aria-hidden="true">2</span>
-            <h4>1か所だけ変えて<br class="wide-break">投稿</h4>
-            <svg class="campaign-flow-icon" viewBox="0 0 88 72" aria-hidden="true">
-              <rect x="16" y="11" width="56" height="52" rx="10" fill="#fff" stroke="currentColor" stroke-width="4"/>
-              <path class="accent" d="m39 27 19 10-19 11Z" fill="currentColor"/>
-              <path class="accent" d="M68 15 75 7M74 24l10-2M65 8l2-6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-            <p class="campaign-flow-note">選んだ改善策を反映</p>
-          </div>
-          <div class="campaign-flow-step" role="listitem">
-            <span class="campaign-flow-number" aria-hidden="true">3</span>
-            <h4>実施を報告</h4>
-            <svg class="campaign-flow-icon" viewBox="0 0 88 72" aria-hidden="true">
-              <rect x="11" y="7" width="50" height="60" rx="7" fill="#fff" stroke="currentColor" stroke-width="4"/>
-              <path d="M22 24h27M22 36h27M22 48h19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-              <path class="accent" d="m55 53 19-27 8 6-19 27-12 6Z" fill="currentColor"/>
-              <path d="m55 53 19-27 8 6-19 27-12 6Z" fill="none" stroke="#171d3b" stroke-width="3" stroke-linejoin="round"/>
-            </svg>
-            <p class="campaign-flow-note">フォーム送信で参加完了</p>
-          </div>
-          <div class="campaign-flow-step" role="listitem">
-            <span class="campaign-flow-number" aria-hidden="true">4</span>
-            <h4>1万再生なら<br class="wide-break">成果報告</h4>
-            <svg class="campaign-flow-icon" viewBox="0 0 88 72" aria-hidden="true">
-              <path class="accent" d="M10 61h12V49H10Zm20 0h12V38H30Zm20 0h12V25H50Zm20 0h12V9H70Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-              <path class="accent" d="M7 42 14 35M17 38l-3-3 3-3M24 27l8-7M35 23l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <p class="campaign-flow-note">達成したらフォームで共有</p>
-          </div>
-        </div>
-      </section>
-      <section class="campaign-part" aria-labelledby="campaign-rules-title">
-        <h3 id="campaign-rules-title">ルール</h3>
-        <ul>
-          <li>期間：<strong>11/6〜11/30</strong> の投稿まで</li>
-          <li>1投稿で変えるのは <strong>1か所だけ</strong>。どの改善策が効いたか分かるようにするためです。</li>
-          <li>何本でも参加OK。違う改善策を試すのも大歓迎です。</li>
-        </ul>
-      </section>
-      <section class="campaign-part" aria-labelledby="campaign-benefits-title">
-        <h3 id="campaign-benefits-title">参加特典</h3>
-        <ul>
-          <li>実施報告の件数が <strong>上位3名</strong> に、選べる講師との <strong>30分特別コンサル</strong> をプレゼントします。</li>
-          <li>同数の場合は、仮説検証をしっかり回せていたかで決めます。</li>
-          <li>1万再生が出たら、Discordでみなさんにご紹介します。</li>
-        </ul>
-      </section>
-    </div>
-  </section>
-
-  <section style="display:grid; gap:12px" aria-label="改善策ごとの進捗">
-    <div class="sec-head"><h2>15個の改善策</h2><p>実施1本で1粒。<span id="per"></span>粒で瓶がいっぱいになります</p></div>
-    <div class="panel">
-      <div class="cols" id="cols"></div>
-      <div class="tags">
-        <span class="g-pink" style="--span:7">冒頭</span>
-        <span class="g-blue" style="--span:2">構成</span>
-        <span class="g-green" style="--span:3">企画</span>
-        <span class="g-blue" style="--span:1">構成</span>
-        <span class="g-pink" style="--span:2">冒頭</span>
-      </div>
-      <div class="vacant" id="vacant" hidden></div>
-    </div>
-    <ul class="legend" id="legend"></ul>
-  </section>
-
-  <section class="diagnosis" aria-labelledby="diagnosis-title">
-    <h2 id="diagnosis-title">仮説検証パターンを診断する</h2>
-    <p>数字で弱いところを見つけて、改善策を診断できます。</p>
-    <div id="diag-view" aria-live="polite" aria-atomic="true"></div>
-    <p>数字は目安です。違和感があれば選び直してOK。複数当てはまるときは、一番強く「Yes」と思うものを1つ選びます。1投稿で変えるのは1か所です。</p>
-    <a class="diag-chart-link" href="diagnosis-chart.png" target="_blank" rel="noopener" aria-label="診断チャートを開く（別タブ）">診断チャートを開く</a>
-  </section>
-
-  <div class="cta-group" aria-label="報告フォーム">
-    <a class="cta" id="cta" href="#" rel="noopener">投稿したら「実施報告」</a>
-    <a class="cta cta-achievement" id="achievement-cta" href="https://liff.line.me/2001781654-oVnZcwXJ?liff_id=2001781654-oVnZcwXJ&amp;code=LFWPTZPH" rel="noopener">1万再生到達したら報告</a>
+<main class="wrap">
+  <img class="banner" src="banner.jpg" alt="12月 仮説検証キャンペーン開催。全11チームで1万再生を出した回数を競う">
+  <div class="totals">
+    <div><span>1万再生</span><b id="total">0</b><small>回</small></div>
+    <div><span>達成した人</span><b id="people">0</b><small>人</small></div>
+    <div><span>締切まで</span><b id="days">0</b><small>日</small></div>
   </div>
-  <p class="foot">数字は毎日更新されます</p>
-</div>
+  <section>
+    <h2>みんなのクリスマスツリー</h2>
+    <p class="lead">1万再生を出すと、あなたの飾りがツリーに付きます</p>
+    <div class="treebox"><svg id="tree" viewBox="0 0 360 500" role="group" aria-label="1万再生を出した人の飾りが付いたクリスマスツリー"></svg></div>
+    <p id="who" aria-live="polite">飾りを押すと、だれの1万再生かが分かります</p>
+  </section>
+  <section>
+    <h2>チーム対抗ランキング</h2>
+    <p class="lead">チームを押すとメンバーが見られます</p>
+    <div class="rank" id="rank"></div>
+  </section>
+  <section class="card">
+    <h2>1万再生が出たパターン</h2>
+    <ul class="pat" id="pat"></ul>
+    <details><summary>勝ちパターン15個をすべて見る</summary><ol id="all"></ol></details>
+  </section>
+  <section class="card">
+    <h2>参加の流れ</h2>
+    <div class="steps"><div><b>1</b>パターンを選ぶ</div><div><b>2</b>反映して投稿</div><div><b>3</b>投稿報告</div><div><b>4</b>1万再生なら成果報告</div></div>
+    <ul class="rules"><li>12/7〜12/31の投稿まで（1/7までに1万再生に届いたものが対象）</li><li>週1本以上投稿しよう</li><li>何本でもOK。投稿するたびに報告します</li></ul>
+  </section>
+  <div class="cta"><button data-f="投稿報告フォーム">投稿を報告する</button><button data-f="成果報告フォーム">1万再生を報告する</button></div>
+  <p class="note" id="note" aria-live="polite">数字は毎日更新されます</p>
+</main>
 
 <script>
-document.body.classList.add('introducing');
-(() => {
-  const intro = document.getElementById('intro');
-  let finished = false;
-  const finish = () => { if(finished) return; finished=true; intro.classList.add('done'); document.body.classList.remove('introducing'); setTimeout(()=>intro.remove(),700); };
-  const img = intro.querySelector('img');
-  const ready = () => setTimeout(finish,1800);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-  else if(img.complete) ready();
-  else { img.addEventListener('load',ready,{once:true}); img.addEventListener('error',finish,{once:true}); }
-  setTimeout(finish,4000);
-})();
+const DATA = {"version":1,"total":0,"people":0,"daysLeft":25,"teams":[{"name":"A","count":0,"members":[{"id":"m001","name":"八木 アートメイク","week":false,"visibleHits":0},{"id":"m002","name":"ゆのん","week":false,"visibleHits":0},{"id":"m003","name":"Minato","week":false,"visibleHits":0},{"id":"m004","name":"yw","week":false,"visibleHits":0},{"id":"m005","name":"risa","week":false,"visibleHits":0},{"id":"m006","name":"nao","week":false,"visibleHits":0},{"id":"m007","name":"かえで","week":false,"visibleHits":0},{"id":"m008","name":"メンバー008","week":false,"visibleHits":0},{"id":"m009","name":"てらしま","week":false,"visibleHits":0},{"id":"m010","name":"Kanato","week":false,"visibleHits":0},{"id":"m011","name":"あやか","week":false,"visibleHits":0},{"id":"m012","name":"あつ","week":false,"visibleHits":0},{"id":"m013","name":"Ria","week":false,"visibleHits":0},{"id":"m014","name":"つむぎ","week":false,"visibleHits":0},{"id":"m015","name":"小峰芳則","week":false,"visibleHits":0},{"id":"m016","name":"YURIKA","week":false,"visibleHits":0},{"id":"m017","name":"Mika","week":false,"visibleHits":0},{"id":"m018","name":"メンバー018","week":false,"visibleHits":0},{"id":"m019","name":"yuki88","week":false,"visibleHits":0},{"id":"m020","name":"🍓とんとん","week":false,"visibleHits":0},{"id":"m021","name":"miyu","week":false,"visibleHits":0},{"id":"m022","name":"わたなべあかね","week":false,"visibleHits":0},{"id":"m023","name":"FUKUSHIMA","week":false,"visibleHits":0},{"id":"m024","name":"さとみ","week":false,"visibleHits":0},{"id":"m025","name":"AZUSA","week":false,"visibleHits":0}]},{"name":"B","count":0,"members":[{"id":"m026","name":"中田拓朗","week":false,"visibleHits":0},{"id":"m027","name":"たまちゃん","week":false,"visibleHits":0},{"id":"m028","name":"HAZUKI","week":false,"visibleHits":0},{"id":"m029","name":"RRRacel777","week":false,"visibleHits":0},{"id":"m030","name":"RimaMiya","week":false,"visibleHits":0},{"id":"m031","name":"メンバー031","week":false,"visibleHits":0},{"id":"m032","name":"ユキ・カズ","week":false,"visibleHits":0},{"id":"m033","name":"えるちゃん","week":false,"visibleHits":0},{"id":"m034","name":"青木えり","week":false,"visibleHits":0},{"id":"m035","name":"Mariko Kitazono","week":false,"visibleHits":0},{"id":"m036","name":"tsukasaboy","week":false,"visibleHits":0},{"id":"m037","name":"Noa's Ark","week":false,"visibleHits":0},{"id":"m038","name":"メンバー038","week":false,"visibleHits":0},{"id":"m039","name":"メンバー039","week":false,"visibleHits":0},{"id":"m040","name":"a_._81","week":false,"visibleHits":0},{"id":"m041","name":"メンバー041","week":false,"visibleHits":0}]},{"name":"C1","count":0,"members":[{"id":"m042","name":"三浦","week":false,"visibleHits":0},{"id":"m043","name":"優佳","week":false,"visibleHits":0},{"id":"m044","name":"かずな","week":false,"visibleHits":0},{"id":"m045","name":"とのいさえ","week":false,"visibleHits":0},{"id":"m046","name":"moni","week":false,"visibleHits":0},{"id":"m047","name":"すみこ","week":false,"visibleHits":0},{"id":"m048","name":"石橋","week":false,"visibleHits":0},{"id":"m049","name":"りな","week":false,"visibleHits":0},{"id":"m050","name":"Taiki Hanazawa","week":false,"visibleHits":0},{"id":"m051","name":"フジ","week":false,"visibleHits":0},{"id":"m052","name":"髙橋","week":false,"visibleHits":0},{"id":"m053","name":"よしの","week":false,"visibleHits":0},{"id":"m054","name":"mihiro","week":false,"visibleHits":0},{"id":"m055","name":"Ken","week":false,"visibleHits":0},{"id":"m056","name":"おかざき","week":false,"visibleHits":0},{"id":"m057","name":"まいこ","week":false,"visibleHits":0},{"id":"m058","name":"ちよ","week":false,"visibleHits":0},{"id":"m059","name":"m","week":false,"visibleHits":0},{"id":"m060","name":"パナップ","week":false,"visibleHits":0},{"id":"m061","name":"Takuma","week":false,"visibleHits":0}]},{"name":"C2","count":0,"members":[{"id":"m062","name":"三井一馬","week":false,"visibleHits":0},{"id":"m063","name":"丸橋郁也","week":false,"visibleHits":0},{"id":"m064","name":"Y.Y","week":false,"visibleHits":0},{"id":"m065","name":"sakano","week":false,"visibleHits":0},{"id":"m066","name":"ダッシュ","week":false,"visibleHits":0},{"id":"m067","name":"kazushi","week":false,"visibleHits":0},{"id":"m068","name":"Mika.ARTE","week":false,"visibleHits":0},{"id":"m069","name":"いちこ","week":false,"visibleHits":0},{"id":"m070","name":"ゆうき","week":false,"visibleHits":0},{"id":"m071","name":"つなさらだ","week":false,"visibleHits":0},{"id":"m072","name":"メンバー072","week":false,"visibleHits":0},{"id":"m073","name":"しっぽ","week":false,"visibleHits":0},{"id":"m074","name":"MANAMI UNO","week":false,"visibleHits":0},{"id":"m075","name":"メンバー075","week":false,"visibleHits":0},{"id":"m076","name":"安田映見","week":false,"visibleHits":0},{"id":"m077","name":"あきこ","week":false,"visibleHits":0},{"id":"m078","name":"shujimatsuzaki","week":false,"visibleHits":0},{"id":"m079","name":"森下雄介","week":false,"visibleHits":0},{"id":"m080","name":"み。","week":false,"visibleHits":0},{"id":"m081","name":"りぃり","week":false,"visibleHits":0},{"id":"m082","name":"にま","week":false,"visibleHits":0}]},{"name":"D","count":0,"members":[{"id":"m083","name":"たくま","week":false,"visibleHits":0},{"id":"m084","name":"YUMIKO","week":false,"visibleHits":0},{"id":"m085","name":"まえちゃん","week":false,"visibleHits":0},{"id":"m086","name":"パミ","week":false,"visibleHits":0},{"id":"m087","name":"yoshino nico","week":false,"visibleHits":0},{"id":"m088","name":"canaco","week":false,"visibleHits":0},{"id":"m089","name":"Miya","week":false,"visibleHits":0},{"id":"m090","name":"えんな","week":false,"visibleHits":0},{"id":"m091","name":"YUKA🌸","week":false,"visibleHits":0},{"id":"m092","name":"たく","week":false,"visibleHits":0},{"id":"m093","name":"Asami","week":false,"visibleHits":0},{"id":"m094","name":"MIRAI","week":false,"visibleHits":0},{"id":"m095","name":"矢野","week":false,"visibleHits":0},{"id":"m096","name":"cotomi","week":false,"visibleHits":0},{"id":"m097","name":"スミサン","week":false,"visibleHits":0},{"id":"m098","name":"抹茶","week":false,"visibleHits":0},{"id":"m099","name":"江口　大輔","week":false,"visibleHits":0},{"id":"m100","name":"まいたけてん｜pople（ぽっぷる）","week":false,"visibleHits":0},{"id":"m101","name":"Tanaka_Saori","week":false,"visibleHits":0},{"id":"m102","name":"さくら🌸","week":false,"visibleHits":0},{"id":"m103","name":"Satoko","week":false,"visibleHits":0}]},{"name":"E1","count":0,"members":[{"id":"m104","name":"あおい","week":false,"visibleHits":0},{"id":"m105","name":"中島　遥","week":false,"visibleHits":0},{"id":"m106","name":"まーちゃん","week":false,"visibleHits":0},{"id":"m107","name":"さゆりん","week":false,"visibleHits":0},{"id":"m108","name":"かほり♡","week":false,"visibleHits":0},{"id":"m109","name":"haru🌱","week":false,"visibleHits":0},{"id":"m110","name":"MDK","week":false,"visibleHits":0},{"id":"m111","name":"彩香","week":false,"visibleHits":0},{"id":"m112","name":"メンバー112","week":false,"visibleHits":0},{"id":"m113","name":"ちょこ","week":false,"visibleHits":0},{"id":"m114","name":"りーたん","week":false,"visibleHits":0},{"id":"m115","name":"メンバー115","week":false,"visibleHits":0},{"id":"m116","name":"CHiiiiiii","week":false,"visibleHits":0},{"id":"m117","name":"みゆ🌿","week":false,"visibleHits":0},{"id":"m118","name":"Miyuki Sato","week":false,"visibleHits":0},{"id":"m119","name":"eri","week":false,"visibleHits":0},{"id":"m120","name":"minori","week":false,"visibleHits":0},{"id":"m121","name":"ピニー","week":false,"visibleHits":0},{"id":"m122","name":"きむにい","week":false,"visibleHits":0},{"id":"m123","name":"メンバー123","week":false,"visibleHits":0},{"id":"m124","name":"けいた","week":false,"visibleHits":0},{"id":"m125","name":"ちなみん","week":false,"visibleHits":0},{"id":"m126","name":"Chef_hide","week":false,"visibleHits":0},{"id":"m127","name":"kao","week":false,"visibleHits":0}]},{"name":"E2","count":0,"members":[{"id":"m128","name":"RuRu","week":false,"visibleHits":0},{"id":"m129","name":"Kuni","week":false,"visibleHits":0},{"id":"m130","name":"ナツミ","week":false,"visibleHits":0},{"id":"m131","name":"ひの。＠千葉県代表","week":false,"visibleHits":0},{"id":"m132","name":"みゆき","week":false,"visibleHits":0},{"id":"m133","name":"hitomi2788","week":false,"visibleHits":0},{"id":"m134","name":"だいぞう","week":false,"visibleHits":0},{"id":"m135","name":"ゆうき","week":false,"visibleHits":0},{"id":"m136","name":"まがき","week":false,"visibleHits":0},{"id":"m137","name":"nari","week":false,"visibleHits":0},{"id":"m138","name":"あい","week":false,"visibleHits":0},{"id":"m139","name":"えりこ","week":false,"visibleHits":0},{"id":"m140","name":"ニコ","week":false,"visibleHits":0},{"id":"m141","name":"かおり","week":false,"visibleHits":0},{"id":"m142","name":"yu.yo✳","week":false,"visibleHits":0},{"id":"m143","name":"Momoko","week":false,"visibleHits":0},{"id":"m144","name":"美の里","week":false,"visibleHits":0},{"id":"m145","name":"メンバー145","week":false,"visibleHits":0},{"id":"m146","name":"きむらあやか","week":false,"visibleHits":0},{"id":"m147","name":"まや","week":false,"visibleHits":0},{"id":"m148","name":"メンバー148","week":false,"visibleHits":0},{"id":"m149","name":"こうじろう","week":false,"visibleHits":0},{"id":"m150","name":"Yu","week":false,"visibleHits":0},{"id":"m151","name":"愛永","week":false,"visibleHits":0}]},{"name":"F","count":0,"members":[{"id":"m152","name":"w.yasu83","week":false,"visibleHits":0},{"id":"m153","name":"メンバー153","week":false,"visibleHits":0},{"id":"m154","name":"onion","week":false,"visibleHits":0},{"id":"m155","name":"れい","week":false,"visibleHits":0},{"id":"m156","name":"とも","week":false,"visibleHits":0},{"id":"m157","name":"ふか","week":false,"visibleHits":0},{"id":"m158","name":"しょうこ","week":false,"visibleHits":0},{"id":"m159","name":"りんな","week":false,"visibleHits":0},{"id":"m160","name":"りか","week":false,"visibleHits":0},{"id":"m161","name":"Maf","week":false,"visibleHits":0},{"id":"m162","name":"メンバー162","week":false,"visibleHits":0},{"id":"m163","name":"メンバー163","week":false,"visibleHits":0},{"id":"m164","name":"totosan","week":false,"visibleHits":0},{"id":"m165","name":"fugu🐡","week":false,"visibleHits":0},{"id":"m166","name":"HIROKI","week":false,"visibleHits":0},{"id":"m167","name":"きよ🌻","week":false,"visibleHits":0},{"id":"m168","name":"Misaki","week":false,"visibleHits":0},{"id":"m169","name":"ゆき","week":false,"visibleHits":0},{"id":"m170","name":"まあさ","week":false,"visibleHits":0},{"id":"m171","name":"廣野唯","week":false,"visibleHits":0},{"id":"m172","name":"さき","week":false,"visibleHits":0},{"id":"m173","name":"kanako.","week":false,"visibleHits":0},{"id":"m174","name":"メンバー174","week":false,"visibleHits":0},{"id":"m175","name":"のぞみ","week":false,"visibleHits":0}]},{"name":"G1","count":0,"members":[{"id":"m176","name":"misato","week":false,"visibleHits":0},{"id":"m177","name":"OGI","week":false,"visibleHits":0},{"id":"m178","name":"okayu","week":false,"visibleHits":0},{"id":"m179","name":"あき","week":false,"visibleHits":0},{"id":"m180","name":"yuko","week":false,"visibleHits":0},{"id":"m181","name":"robin","week":false,"visibleHits":0},{"id":"m182","name":"miko","week":false,"visibleHits":0},{"id":"m183","name":"ニシカワアサミ","week":false,"visibleHits":0},{"id":"m184","name":"mayu","week":false,"visibleHits":0},{"id":"m185","name":"飯田千香子","week":false,"visibleHits":0},{"id":"m186","name":"ウエダ","week":false,"visibleHits":0},{"id":"m187","name":"メンバー187","week":false,"visibleHits":0},{"id":"m188","name":"ぴっといん│れい","week":false,"visibleHits":0},{"id":"m189","name":"絵美子","week":false,"visibleHits":0},{"id":"m190","name":"メンバー190","week":false,"visibleHits":0},{"id":"m191","name":"メンバー191","week":false,"visibleHits":0}]},{"name":"G2","count":0,"members":[{"id":"m192","name":"わかな","week":false,"visibleHits":0},{"id":"m193","name":"K.T","week":false,"visibleHits":0},{"id":"m194","name":"イワコ","week":false,"visibleHits":0},{"id":"m195","name":"ゆか","week":false,"visibleHits":0},{"id":"m196","name":"gongteng0333","week":false,"visibleHits":0},{"id":"m197","name":"メンバー197","week":false,"visibleHits":0},{"id":"m198","name":"アミ","week":false,"visibleHits":0},{"id":"m199","name":"Naomi","week":false,"visibleHits":0},{"id":"m200","name":"chieko_kurata","week":false,"visibleHits":0},{"id":"m201","name":"中野｜顔タイプ診断×小顔カット","week":false,"visibleHits":0},{"id":"m202","name":"いつき","week":false,"visibleHits":0},{"id":"m203","name":"konishi","week":false,"visibleHits":0},{"id":"m204","name":"🌻","week":false,"visibleHits":0},{"id":"m205","name":"ポン太郎99(かわさき)","week":false,"visibleHits":0},{"id":"m206","name":"メンバー206","week":false,"visibleHits":0},{"id":"m207","name":"そら","week":false,"visibleHits":0},{"id":"m208","name":"さや","week":false,"visibleHits":0}]},{"name":"H","count":0,"members":[{"id":"m209","name":"あかあお❤️💙","week":false,"visibleHits":0},{"id":"m210","name":"メンバー210","week":false,"visibleHits":0},{"id":"m211","name":"オカP先生","week":false,"visibleHits":0},{"id":"m212","name":"ごお⛳","week":false,"visibleHits":0},{"id":"m213","name":"ひ⭐","week":false,"visibleHits":0},{"id":"m214","name":"DEN🐕","week":false,"visibleHits":0},{"id":"m215","name":"yu","week":false,"visibleHits":0},{"id":"m216","name":"さわだ","week":false,"visibleHits":0},{"id":"m217","name":"皆川修","week":false,"visibleHits":0},{"id":"m218","name":"MamiyaNavajo🪶","week":false,"visibleHits":0},{"id":"m219","name":"わか【NEXT STAGE講師】","week":false,"visibleHits":0},{"id":"m220","name":"波","week":false,"visibleHits":0},{"id":"m221","name":"まさ","week":false,"visibleHits":0},{"id":"m222","name":"高木信明","week":false,"visibleHits":0},{"id":"m223","name":"つね","week":false,"visibleHits":0},{"id":"m224","name":"まるえり","week":false,"visibleHits":0},{"id":"m225","name":"SATOSHI | 千羽聡史","week":false,"visibleHits":0},{"id":"m226","name":"はつきち","week":false,"visibleHits":0},{"id":"m227","name":"MOEKOWAY","week":false,"visibleHits":0},{"id":"m228","name":"Y.M","week":false,"visibleHits":0},{"id":"m229","name":"さと","week":false,"visibleHits":0},{"id":"m230","name":"ゆずまん","week":false,"visibleHits":0},{"id":"m231","name":"まこと","week":false,"visibleHits":0},{"id":"m232","name":"なー","week":false,"visibleHits":0}]}],"wins":[],"patterns":[],"allPatterns":["見る人が実際に困る場面を撮り、冒頭に置く","走る・画面に飛び込むなど大きな動きを冒頭用に撮る","初心者だった頃の自分が知りたかったことを題材にする","伸びた投稿の冒頭や構成を残し、題材だけ替えて出す","普段は見えない準備や仕事の裏側を見せる","参考動画を一本に絞り、導入・展開・締めの型をまねる","過去からの変化や大きな転機を、冒頭の一言で明かす","見る人がその場で自分の体や持ち物を確かめたくなる一言で始める","見る人が答えを考えたくなる問いや選択肢で始める","答えを言い切らず、匂わせる言葉で始める","冒頭で、肩書き・経歴・年齢など何者かを一言で名乗る","冒頭で、誰に向けた何が得られる内容かを一言で伝える","冒頭1秒に完成形を見せ、工程は後に置く","冒頭の出来事に効果音や実音を重ねる","本編で一番目を引く場面を切り出し、冒頭に置く"],"forms":{"post":"https://liff.line.me/2001781654-oVnZcwXJ/answer?liff_id=2001781654-oVnZcwXJ\u0026code=LFHHVGQ8","result":"https://liff.line.me/2001781654-oVnZcwXJ/answer?liff_id=2001781654-oVnZcwXJ\u0026code=LFG9MBVO"},"generatedAt":"2026-12-05T18:41:04.443Z"};
+const P=DATA.allPatterns;
+const PH=DATA.patterns;
+let teams,achievers,wins,open=null,fresh=null;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+function init(){
+ teams=DATA.teams.map((team,k)=>({n:team.name,size:team.members.length,k,count:team.count,mem:team.members.map((m,i)=>({...m,i,t:team.name}))}));
+ wins=DATA.wins.map((win,i)=>({...win,i}));
+ achievers=[...new Map(wins.map(win=>[win.id,win])).values()];
+ fresh=null}
+const count=t=>t.count;
+const label=m=>m.name;
 
-/* ここの数字だけ書き換えれば、光る宝石の数と表示が変わる */
-const DATA = {
-  "asOf": "12/5 時点",
-  "total": 231,
-  "goal": 340,
-  "tenk": 19,
-  "perGoal": 28,
-  "formUrl": "https://liff.line.me/2001781654-oVnZcwXJ?liff_id=2001781654-oVnZcwXJ&code=LFXBTC4X",
-  "items": [
-    {
-      "no": 1,
-      "g": "pink",
-      "text": "見る人が実際に困る場面を撮り、冒頭に置く",
-      "count": 17
-    },
-    {
-      "no": 2,
-      "g": "pink",
-      "text": "走る・画面に飛び込むなど大きな動きを冒頭用に撮る",
-      "count": 23
-    },
-    {
-      "no": 3,
-      "g": "pink",
-      "text": "冒頭の出来事に効果音や実音を重ねる",
-      "count": 8
-    },
-    {
-      "no": 4,
-      "g": "pink",
-      "text": "見る人がその場で自分の体や持ち物を確かめたくなる一言で始める",
-      "count": 6
-    },
-    {
-      "no": 5,
-      "g": "pink",
-      "text": "冒頭で、誰に向けた何が得られる内容かを一言で伝える",
-      "count": 44
-    },
-    {
-      "no": 6,
-      "g": "pink",
-      "text": "見る人が答えを考えたくなる問いや選択肢で始める",
-      "count": 16
-    },
-    {
-      "no": 7,
-      "g": "pink",
-      "text": "過去からの変化や大きな転機を、冒頭の一言で明かす",
-      "count": 9
-    },
-    {
-      "no": 8,
-      "g": "blue",
-      "text": "参考動画を一本に絞り、導入・展開・締めの型をまねる",
-      "count": 24
-    },
-    {
-      "no": 9,
-      "g": "blue",
-      "text": "公開できる苦労と、乗り越えた方法を一組入れる",
-      "count": 3
-    },
-    {
-      "no": 10,
-      "g": "green",
-      "text": "伸びた投稿の冒頭や構成を残し、題材だけ替えて出す",
-      "count": 26
-    },
-    {
-      "no": 11,
-      "g": "green",
-      "text": "普段は見えない準備や仕事の裏側を見せる",
-      "count": 9
-    },
-    {
-      "no": 12,
-      "g": "green",
-      "text": "初心者だった頃の自分が知りたかったことを題材にする",
-      "count": 4
-    },
-    {
-      "no": 13,
-      "g": "blue",
-      "text": "冒頭で項目数を伝え、番号順に見せる",
-      "count": 4,
-      "isNew": true
-    },
-    {
-      "no": 14,
-      "g": "pink",
-      "text": "かかる時間や費用を、具体的な数字で冒頭に示す",
-      "count": 3,
-      "isNew": true
-    },
-    {
-      "no": 15,
-      "g": "pink",
-      "text": "冒頭1秒に完成形を見せ、工程は後に置く",
-      "count": 13,
-      "isNew": true
-    }
-  ]
-};
+/* ---- illustrated tree (same colour world as the banner) ---- */
+const star4=(x,y,r,cls,d)=>`<path class="${cls}" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z" fill="#e8c264"/>`;
+const flake=(x,y,r)=>{let h=`<g stroke="#f8efdc" stroke-width="1.4" stroke-linecap="round"><path d="M${x} 0V${y-r}" stroke-dasharray="1 5"/>`;for(let a=0;a<6;a++)h+=`<g transform="rotate(${a*60} ${x} ${y})"><path d="M${x} ${y}V${y-r}M${x} ${y-r*.6}l${-r*.26} ${-r*.26}M${x} ${y-r*.6}l${r*.26} ${-r*.26}" fill="none"/></g>`;return h+"</g>"};
+function tier(top,bot,half,n){const L=180-half,R=180+half,w=(R-L)/n;let d=`M180 ${top}C${180+half*.28} ${top+(bot-top)*.5} ${180+half*.62} ${bot-22} ${R} ${bot}`;
+ for(let i=1;i<=n;i++){const x=R-w*i;d+=`Q${x+w/2} ${bot+17} ${x} ${bot}`}
+ d+=`C${180-half*.62} ${bot-22} ${180-half*.28} ${top+(bot-top)*.5} 180 ${top}Z`;
+ return `<path d="${d}" fill="url(#leaf)" stroke="#12301f" stroke-width="2" stroke-linejoin="round"/><path d="M180 ${top+10}C${180-half*.22} ${top+(bot-top)*.52} ${180-half*.52} ${bot-18} ${180-half*.8} ${bot-5}" fill="none" stroke="#3c7a56" stroke-width="3" stroke-linecap="round" opacity=".8"/>`}
+const dots=(x1,y1,cx,cy,x2,y2,n)=>[...Array(n)].map((_,i)=>{const t=i/(n-1),u=1-t;return `<circle cx="${(u*u*x1+2*u*t*cx+t*t*x2).toFixed(1)}" cy="${(u*u*y1+2*u*t*cy+t*t*y2).toFixed(1)}" r="${i%2?2.2:3}" fill="#e8c264"/>`}).join("");
+const gift=(x,y,w,h,c,r)=>`<g stroke="#e8c264" stroke-width="2" stroke-linejoin="round"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x-3}" y="${y-7}" width="${w+6}" height="9" rx="2" fill="${c}"/><path d="M${x+w/2} ${y-7}V${y+h}" fill="none" stroke-width="${r}"/><path d="M${x+w/2} ${y-8}c-14 -16 -22 2 0 1c22 1 14 -17 0 -1" fill="none"/></g>`;
+const holly=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0C-8 -12 -22 -10 -28 -2C-21 -1 -22 6 -14 5C-10 10 -3 7 0 0Z M0 0C8 -12 22 -10 28 -2C21 -1 22 6 14 5C10 10 3 7 0 0Z" fill="#2c6446" stroke="#12301f"/><circle cx="-3" cy="2" r="4.5" fill="#c8343a"/><circle cx="4" cy="-1" r="4.5" fill="#c8343a"/><circle cx="2" cy="7" r="4.5" fill="#a8252a"/></g>`;
+const SLOT=[];[[150,1],[190,2],[232,3],[272,4],[312,5],[352,6],[394,7]].forEach(([y,n])=>{const gap=n>5?42:46;const row=[...Array(n)].map((_,i)=>[180+(i-(n-1)/2)*gap,y+(i%2?6:-2)]);row.sort((a,b)=>Math.abs(a[0]-180)-Math.abs(b[0]-180));SLOT.push(...row)});
+const SMALL=[];[[132,2],[162,3],[192,4],[222,5],[252,6],[282,7],[312,8],[342,9],[372,9],[402,10]].forEach(([y,n])=>{const row=[...Array(n)].map((_,i)=>[180+(i-(n-1)/2)*31,y+(i%2?4:-2)]);row.sort((a,b)=>Math.abs(a[0]-180)-Math.abs(b[0]-180));SMALL.push(...row)});
+const BALL=[["#f3d58a","#c99a35","#2a1a16"],["#e0585c","#9c2125","#fff"],["#fffaf0","#d9c6a4","#2a1a16"]];
+function tree(){let h=`<defs><linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33704c"/><stop offset="1" stop-color="#173d2a"/></linearGradient><pattern id="dia" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 0L40 20L20 40L0 20Z" fill="#000" opacity=".1"/></pattern><radialGradient id="halo"><stop offset="0" stop-color="#ffd873" stop-opacity=".75"/><stop offset="1" stop-color="#ffd873" stop-opacity="0"/></radialGradient>${BALL.map(([a,b],i)=>`<radialGradient id="b${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join("")}</defs><rect width="360" height="500" fill="#6d1316"/><rect width="360" height="500" fill="url(#dia)"/>`;
+ h+=flake(34,92,17)+flake(70,46,10)+flake(318,70,19)+flake(286,132,9);
+ [[30,190,11,0],[330,206,9,.6],[52,300,7,1.2],[322,312,12,1.7],[112,60,8,.9],[256,48,10,.3],[24,392,9,1.5],[340,410,7,.2]].forEach(([x,y,r,d])=>h+=star4(x,y,r,"tw",d));
+ h+=`<rect x="157" y="425" width="46" height="45" rx="5" fill="#6b4228" stroke="#3d2415" stroke-width="2"/>`;
+ h+=tier(235,430,160,8)+tier(170,345,132,7)+tier(112,262,102,6)+tier(66,180,68,4);
+ h+=dots(135,150,178,178,226,146,9)+dots(104,214,172,262,262,208,13)+dots(72,290,170,356,292,276,16)+dots(48,380,175,448,316,364,18);
+ h+=`<circle cx="180" cy="58" r="48" fill="url(#halo)"/><path d="M180 24L190 47L215 49L196 66L202 91L180 77L158 91L164 66L145 49L170 47Z" fill="#f3d58a" stroke="#b9892b" stroke-width="2.5" stroke-linejoin="round"/>`;
+ h+=`<path d="M0 462Q45 446 90 460T180 460T270 460T360 456V500H0Z" fill="#f8efdc"/>`;
+ h+=gift(30,430,44,38,"#a8252a",5)+gift(76,447,30,25,"#2c6446",4)+gift(286,434,42,36,"#2c6446",5)+gift(258,450,26,22,"#a8252a",4)+holly(180,468);
+ /* 1万再生1回につき飾り1つ。28個を超えたら小さくして並べ直す */
+ const many=wins.length>SLOT.length,slots=many?SMALL:SLOT,k=many?.72:1;
+ wins.slice(0,slots.length).forEach((m,i)=>{const[x,y]=slots[i],c=i%3,isNew=fresh===i,r=16,name=esc(m.name);
+  h+=`<g transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})"><g class="orn${isNew?" new":""}" data-id="${esc(m.id)}" tabindex="0" role="button" aria-label="${name} チーム${esc(m.team)}">${isNew?`<circle cx="${x}" cy="${y}" r="30" fill="url(#halo)"/>`:""}<path d="M${x} ${y-r-9}v5" stroke="#f3d58a" stroke-width="1.5"/><rect x="${x-5}" y="${y-r-5}" width="10" height="7" rx="1.5" fill="#d7ac46"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#b${c})" stroke="#f8efdc" stroke-width="1.5"/><text x="${x}" y="${y+1}" font-size="13" fill="${BALL[c][2]}">${esc(m.name.slice(-2))}</text><rect x="${x-21}" y="${y+r-5}" width="42" height="13" rx="6.5" fill="#f8efdc" stroke="#b9892b"/><text x="${x}" y="${y+r+2}" font-size="8.5" fill="#2a1a16">${name}</text></g></g>`});
+ if(!wins.length)h+=`<rect x="62" y="300" width="236" height="34" rx="17" fill="#f8efdc"/><text x="180" y="322" text-anchor="middle" font-size="13" font-weight="900" fill="#a8252a">最初の飾りを付けるのはだれ？</text>`;
+ if(wins.length>slots.length)h+=`<text x="180" y="491" text-anchor="middle" fill="#2a1a16" font-size="12" font-weight="900">ほか ${wins.length-slots.length} 個</text>`;
+ $("tree").innerHTML=h}
+function who(m){$("who").textContent=m?`${m.name}（チーム${m.team}）｜12月の1万再生 ${m.hit}回`:"飾りを押すと、だれの1万再生かが分かります"}
 
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const rnd = (i) => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
-
-$("asof").textContent = DATA.asOf + "の実施数";
-$("total").textContent = DATA.total;
-$("goal").textContent = DATA.goal;
-$("remain").textContent = Math.max(0, DATA.goal - DATA.total);
-$("tenk").textContent = DATA.tenk;
-$("per").textContent = DATA.perGoal;
-$("cta").href = DATA.formUrl;
-
-/* 宝石の部品。半透明の虹色クリスタル（5面＋白い縁と光の筋）。色違いを defs に登録して use で使い回す */
-const PALETTES = {
-  r0: ["#ffc0d8", "#bfeaff", "#ffe4ee", "#7fe3df", "#ffa9c9"],
-  r1: ["#fbd29a", "#ffe8b8", "#f4aaa6", "#fff1cf", "#ffc7a8"],
-  r2: ["#c9b9ff", "#9bcdfb", "#e9e1ff", "#b9c9ff", "#d6c8ff"],
-  r3: ["#bff0d6", "#ffd0e2", "#e3f9ee", "#a9e8d0", "#ffb8d3"],
-  r4: ["#a6ecee", "#d9c8ff", "#d4f6f6", "#8fd8f0", "#e9d7ff"],
-  r5: ["#f5e9a8", "#c9edaa", "#fff6c9", "#ffc7dc", "#dff5bd"],
-  pink: ["#ff8fb0", "#ffd3e1", "#f25c8a", "#ffe9f0", "#ffb3cb"],
-  blue: ["#72b8f5", "#cfe8fc", "#3f8fe0", "#e8f4ff", "#9ccdfa"],
-  green: ["#7fd084", "#d9f2d0", "#4bb04a", "#eef9e8", "#a5de9f"]
-};
-const FACETS = ["0,-12 9,-5 0,-1", "0,-12 0,-1 -9,-5", "-9,-5 0,-1 -7,8", "9,-5 7,8 0,-1", "0,-1 7,8 0,12 -7,8"];
-const OUT = "0,-12 9,-5 7,8 0,12 -7,8 -9,-5";
-let defs = "";
-Object.keys(PALETTES).forEach((k) => {
-  defs += '<g id="gem-' + k + '">' + FACETS.map((p, i) => '<polygon points="' + p + '" fill="' + PALETTES[k][i] + '" fill-opacity=".92"/>').join("") +
-    '<polygon points="' + OUT + '" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".7" stroke-linejoin="round"/>' +
-    '<path d="M0 -12L0 -1M-9 -5L0 -1L9 -5M0 -1L-7 8M0 -1L7 8" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".5"/>' +
-    '<polygon points="-4,-8 0,-11 2,-6" fill="#fff" fill-opacity=".7"/></g>';
-});
-defs += '<g id="gem-ghost"><polygon points="' + OUT + '" fill="#fff" fill-opacity=".4" stroke="#e5cfe3" stroke-width=".7" stroke-linejoin="round"/>' +
-  '<path d="M0 -12L0 -1M-9 -5L0 -1L9 -5M0 -1L-7 8M0 -1L7 8" fill="none" stroke="#ecdcea" stroke-width=".45"/></g>';
-$("gemdefs").insertAdjacentHTML("beforeend", defs);
-
-/* 1画面目：イラストの宝石を340個のかけらに分け、実施1本ごとに1かけら、淡い状態から元の色に戻す。
-   女の子は最初から色つき。色づく順番は、下から上へ */
-const CELLS = [[746,880],[770,838],[722,838],[818,838],[674,838],[746,796],[794,796],[891,796],[843,796],[650,796],[770,754],[698,796],[722,754],[602,796],[818,754],[578,754],[626,754],[867,754],[674,754],[963,754],[698,712],[915,754],[939,712],[530,754],[746,712],[794,712],[650,712],[1035,712],[891,712],[843,712],[506,712],[602,712],[987,712],[674,670],[554,712],[915,670],[457,712],[818,670],[770,670],[722,670],[867,670],[578,670],[626,670],[794,628],[963,670],[1107,670],[939,628],[481,670],[530,670],[1011,670],[650,628],[1059,670],[433,670],[746,628],[698,628],[987,628],[891,628],[843,628],[554,628],[602,628],[506,628],[409,628],[1035,628],[1131,628],[361,628],[915,586],[457,628],[530,586],[1180,628],[722,586],[1059,586],[770,586],[1083,628],[1011,586],[626,586],[674,586],[481,586],[867,586],[963,586],[818,586],[794,545],[578,586],[433,586],[843,545],[337,586],[1204,586],[1107,586],[939,545],[746,545],[602,545],[1155,586],[289,586],[385,586],[554,545],[1180,545],[1083,545],[650,545],[698,545],[409,545],[891,545],[457,545],[1035,545],[987,545],[506,545],[1228,545],[361,545],[626,503],[265,545],[867,503],[674,503],[313,545],[1011,503],[1131,545],[963,503],[770,503],[722,503],[915,503],[530,503],[818,503],[794,461],[578,503],[698,461],[1059,503],[433,503],[289,503],[939,461],[241,503],[481,503],[385,503],[1300,503],[843,461],[1107,503],[891,461],[746,461],[602,461],[1204,503],[1155,503],[337,503],[650,461],[554,461],[1035,461],[457,461],[1228,461],[987,461],[1252,503],[1180,461],[506,461],[1083,461],[867,419],[217,461],[1276,461],[409,461],[770,419],[722,419],[481,419],[1131,461],[674,419],[361,461],[818,419],[265,461],[915,419],[530,419],[1059,419],[1324,461],[578,419],[843,377],[313,461],[626,419],[169,461],[698,377],[650,377],[385,419],[746,377],[963,419],[1011,419],[794,377],[193,419],[891,377],[506,377],[1107,419],[1204,419],[289,419],[554,377],[1300,419],[602,377],[337,419],[1155,419],[433,419],[1252,419],[457,377],[241,419],[1348,419],[1180,377],[1228,377],[867,335],[939,377],[1035,377],[915,335],[361,377],[1276,377],[818,335],[626,335],[1083,377],[770,335],[1131,377],[987,377],[144,419],[1011,335],[313,377],[169,377],[409,377],[481,335],[722,335],[217,377],[433,335],[1107,335],[674,335],[746,293],[265,377],[698,293],[1372,377],[530,335],[578,335],[289,335],[1324,377],[843,293],[939,293],[963,335],[1059,335],[602,293],[891,293],[1252,335],[1300,335],[241,335],[987,293],[1396,335],[1204,335],[794,293],[385,335],[1155,335],[337,335],[722,251],[409,293],[1131,293],[554,293],[457,293],[818,251],[674,251],[650,293],[1348,335],[1083,293],[193,335],[313,293],[506,293],[626,251],[578,251],[1228,293],[963,251],[1180,293],[770,251],[867,251],[915,251],[1276,293],[361,293],[385,251],[843,209],[1372,293],[1155,251],[265,293],[433,251],[1420,293],[530,251],[1252,251],[891,209],[1324,293],[217,293],[698,209],[1107,251],[506,209],[481,251],[1348,251],[602,209],[1204,251],[794,209],[1300,251],[746,209],[1396,251],[987,209],[457,209],[650,209],[409,209],[1228,209],[554,209],[939,209],[770,168],[1180,209],[915,168],[867,168],[722,168],[674,168],[818,168],[481,168],[1372,209],[578,168],[1131,209],[1276,209],[530,168],[433,168],[626,168],[891,126],[843,126],[1324,209],[602,126],[963,168],[794,126],[1011,168],[746,126],[1035,126],[1300,168],[457,126],[1083,126],[1252,168],[1204,168],[987,126],[698,126],[554,126],[650,126],[674,84],[506,126],[867,84],[626,84],[1107,84],[578,84],[530,84],[1011,84],[1155,84],[1059,84],[1083,42],[1131,42],[1180,42]];
-const CELL_R = 30;
-const GIRL = "1115,1021 1125,880 1180,790 1240,740 1255,690 1285,610 1370,588 1447,640 1445,700 1425,770 1500,880 1541,930 1541,1021";
-(function () {
-  const svg = $("illu");
-  const n = Math.min(DATA.total, CELLS.length);
-  let circles = "", stars = "";
-  CELLS.slice(0, n).forEach((p, i) => {
-    circles += '<circle class="pop" style="animation-delay:' + (Math.min(i * 22, 650)) + 'ms" cx="' + p[0] + '" cy="' + p[1] + '" r="' + CELL_R + '" fill="#fff"/>';
-    const big = i === n - 1 ? 1.5 : 1;
-    stars += '<path class="twinkle" style="animation-delay:' + (500 + (i * 83) % 700) + 'ms" transform="translate(' + p[0] + " " + p[1] + ") scale(" + big + ')" d="M0 -40L9 -9L40 0L9 9L0 40L-9 9L-40 0L-9 -9Z" fill="#fff"/>';
-  });
-  /* 100・240・340本の水位ライン。細い点線＋淡いにじみ、左端に小さなラベル。届いたラインは色づく */
-  const CRYSTAL = [[112, 427], [200, 249], [300, 268], [306, 235], [363, 208], [448, 79], [597, 40], [739, 83], [820, 93], [877, 43], [910, 110], [920, 180], [970, 30], [1090, -15], [1220, -15], [1200, 60], [1115, 165], [1124, 185], [1268, 124], [1331, 127], [1380, 163], [1412, 244], [1468, 270], [1397, 443], [1202, 631], [1166, 702], [1021, 756], [931, 806], [745, 915], [531, 767], [400, 696], [273, 598]];
-  // 輪郭の色のにじみも未達成範囲に含める。背景と人物は元色を保つ。
-  const crystalClip = CRYSTAL.map((a,i) => { const b=CRYSTAL[(i+1)%CRYSTAL.length]; const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy); const nx=-dy/len*12,ny=dx/len*12; return `<circle cx="${a[0]}" cy="${a[1]}" r="12"/><polygon points="${[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]].map(p=>p.join(',')).join(' ')}"/>`; }).join('');
-  const extentRight = (y) => {
-    let best = null;
-    for (let i = 0; i < CRYSTAL.length; i++) {
-      const a = CRYSTAL[i], b = CRYSTAL[(i + 1) % CRYSTAL.length];
-      if ((a[1] > y) !== (b[1] > y)) { const x = a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]); if (best === null || x > best) best = x; }
-    }
-    return best === null ? 1100 : best;
-  };
-  const avgY = (m) => { const part = CELLS.slice(Math.max(0, m - 4), Math.min(CELLS.length, m + 1)); return part.reduce((a, p) => a + p[1], 0) / part.length; };
-  const topY = Math.min.apply(null, CELLS.map((p) => p[1])) - 26;
-  let marks = "";
-  [100, 240, 340].forEach((m) => {
-    const y = Math.round(m >= CELLS.length ? Math.max(topY, 64) : avgY(m));
-    const reached = DATA.total >= m;
-    const xr = Math.min(extentRight(y) + 28, y > 560 ? 1100 : 1500);
-    const x0 = 546;
-    const ink = reached ? '#fff' : '#6a6573';
-    const reward = m === 100 ? '特別生放送' : m === 240 ? '？？？が開く' : '？？？？？';
-    const lock = m === 100 ? '' : '<g class="reward-lock" transform="translate(105 ' + (y + 12) + ')" fill="none" stroke="' + ink + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="0" width="32" height="25" rx="5"/><path class="shackle" d="M-10 0v-10a10 10 0 0 1 20 0v10"/><path d="M0 10v5"/></g>';
-    marks += '<g class="milestone' + (reached ? ' reached' : '') + '" data-goal="' + m + '" aria-label="' + m + '本：' + reward + (m === 100 ? '' : reached ? '（開錠）' : '（施錠）') + '">' +
-      '<line x1="' + x0 + '" x2="' + xr + '" y1="' + y + '" y2="' + y + '" stroke="#f08ab0" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" filter="url(#glint)"/>' +
-      '<line x1="' + x0 + '" x2="' + xr + '" y1="' + y + '" y2="' + y + '" stroke="#fff" stroke-opacity=".95" stroke-width="3.2" stroke-dasharray="2 16" stroke-linecap="round"/>' +
-      '<rect x="18" y="' + (y - 54) + '" width="520" height="108" rx="40" fill="' + (reached ? '#f0506e' : '#ffffffe6') + '" stroke="' + (reached ? '#ffffff' : '#f0b8cb') + '" stroke-width="3"/>' +
-      (m === 340 ? '<rect x="26" y="' + (y - 46) + '" width="504" height="92" rx="33" fill="none" stroke="' + (reached ? '#fff' : '#f0b8cb') + '" stroke-width="2"/>' : '') +
-      '<text x="278" y="' + (y - 6) + '" text-anchor="middle" font-size="48" font-weight="900" fill="' + ink + '" style="font-family:var(--font-body)">' + m + '本</text>' + lock +
-      '<text x="' + (m === 100 ? 278 : 309) + '" y="' + (y + 35) + '" text-anchor="middle" font-size="36" font-weight="900" fill="' + ink + '" style="font-family:var(--font-body)">' + reward + '</text></g>';
-
-  });
-
-  svg.innerHTML =
-    '<defs><clipPath id="crystal-only"><polygon points="' + CRYSTAL.map(p => p.join(',')).join(' ') + '"/>' + crystalClip + '</clipPath>' +
-    '<filter id="pale" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8" intercept=".18"/><feFuncG type="linear" slope=".8" intercept=".18"/><feFuncB type="linear" slope=".8" intercept=".18"/></feComponentTransfer></filter>' +
-    '<filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1541" height="1021"><feGaussianBlur stdDeviation="13"/></filter>' +
-    '<mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1541" height="1021"><rect width="1541" height="1021" fill="#000"/>' +
-    '<g filter="url(#soft)">' + circles + '</g></mask>' +
-    '<filter id="glint" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter></defs>' +
-    '<image href="hero.jpg" width="1541" height="1021"/>' +
-    '<image href="hero.jpg" width="1541" height="1021" filter="url(#pale)" clip-path="url(#crystal-only)"/>' +
-    '<image href="hero.jpg" width="1541" height="1021" mask="url(#reveal)" clip-path="url(#crystal-only)"/>' +
-    '<g clip-path="url(#crystal-only)" filter="url(#glint)">' + stars + '</g>' + marks;
-})();
-
-/* 2画面目：15個のガラス瓶。実施1本につき、その色の宝石が1粒たまる（28粒で満杯） */
-const cols = $("cols"), legend = $("legend");
-const EDGE = { pink: "#ee86a6", blue: "#6fb2ee", green: "#78c577" };
-const GLASS = "M3 4H41L37 188Q36 197 28 197H16Q8 197 7 188Z";
-function slotPos(i) {
-  const row = Math.floor(i / 2), side = i % 2;
-  return { x: (side ? 29.5 : 14.5) + (rnd(i + 7) - 0.5) * 1.6, y: 184 - row * 12.4 - (side ? 5.5 : 0) };
-}
-function glass(count, g) {
-  let s = '<path d="' + GLASS + '" fill="#fff" fill-opacity=".55"/>';
-  const cap = DATA.perGoal;
-  for (let i = count; i < cap; i++) {
-    const p = slotPos(i);
-    s += '<g transform="translate(' + p.x.toFixed(1) + " " + p.y.toFixed(1) + ') scale(.62)" opacity=".55"><use href="#gem-ghost"/></g>';
-  }
-  for (let i = 0; i < Math.min(count, cap); i++) {
-    const p = slotPos(i), rot = (rnd(i + 31) - 0.5) * 34;
-    s += '<g transform="translate(' + p.x.toFixed(1) + " " + p.y.toFixed(1) + ") rotate(" + rot.toFixed(1) + ') scale(.78)"><use class="pop" style="animation-delay:' + (300 + i * 70) + 'ms" href="#gem-' + g + '"/></g>';
-  }
-  s += '<path d="' + GLASS + '" fill="#fff" fill-opacity=".1" stroke="#d9c3da" stroke-width=".9" stroke-linejoin="round"/>' +
-    '<rect x="6.5" y="14" width="2.4" height="150" rx="1.2" fill="#fff" opacity=".75"/>' +
-    '<path d="M3 4H41" stroke="#e6d3e4" stroke-width="1.4" stroke-linecap="round"/>';
-  return s;
-}
-DATA.items.forEach((it) => {
-  const col = document.createElement("div");
-  col.className = "col g-" + it.g;
-  col.innerHTML = '<span class="n' + (it.count === 0 ? " zero" : "") + '">' + it.count + '</span>' +
-    '<svg viewBox="0 0 44 200" role="img" aria-label="' + it.no + '番 ' + it.count + '本 / ' + DATA.perGoal + '本">' + glass(it.count, it.g) + '</svg>' +
-    '<span class="no">' + it.no + '</span>';
-  cols.appendChild(col);
-
-  const li = document.createElement("li");
-  if (it.count === 0) li.className = "zero";
-  li.innerHTML = '<span class="no" style="background:' + EDGE[it.g] + '">' + it.no + '</span>' + (it.isNew ? '<span class="new-badge">NEW</span>' : '') + '<span class="txt">' + esc(it.text) +
-    '</span><span class="c"><b>' + it.count + '</b> ／ ' + DATA.perGoal + '</span>';
-  legend.appendChild(li);
-});
-
-const vacant = DATA.items.filter((it) => it.count === 0).map((it) => it.no);
-if (vacant.length) {
-  const v = $("vacant");
-  v.innerHTML = '<b>まだ誰も試していません：</b>' + vacant.join("・") + '番。最初の1本になれるチャンスです';
-  v.hidden = false;
-}
-
-// 添付の診断チャートの分岐と改善策番号を保持する。
-const DIAG_QUESTIONS = {
- start:{text:'スキップ率は、45%以上？',yes:'q1',no:'time'},
- time:{text:'平均再生時間は、動画の長さの半分より短い？',yes:'q8',no:'q10'},
- q1:{text:'音を消して冒頭3秒を見ると、目が止まる動きや出来事がない？',yes:2,no:'q2'},
- q2:{text:'音を消して冒頭を見ても、誰のどんな困りごとか分からない？',yes:1,no:'q3'},
- q3:{text:'画面を見ずに冒頭3秒の音だけ聞いても、何が起きたか分からない？',yes:3,no:'q4'},
- q4:{text:'冒頭の文字を読んで、「私のことだ」と思う言葉がない？',yes:4,no:'q5'},
- q5:{text:'見ると何が得か、見ないと何を損するかが具体的でない？',yes:5,no:'q6'},
- q6:{text:'冒頭を読んだ時点で、答えが予想できてしまう？',yes:6,no:'q7'},
- q7:{text:'最初の3秒だけ見ても、誰がどんな立場で話しているか言えない？',yes:7,no:'help'},
- q8:{text:'何がどの順で出てくる動画か、見ていて分からない？',yes:8,no:'q9'},
- q9:{text:'何をしたかは分かるが、どう感じたか・一緒に体験している感じがない？',yes:9,no:'help'},
- q10:{text:'直近の投稿に、過去に伸びた投稿と共通する要素が一つもない？',yes:10,no:'q11'},
- q11:{text:'同じテーマで他の人が投稿しても、ほぼ同じ内容になる？',yes:11,no:'q12'},
- q12:{text:'誰の・どんな場面の悩みに答える投稿か、ひと言で言えない？',yes:12,no:'help'}
-};
-let diagNode='start';const diagHistory=[];
-function renderDiagnosis(){
- const view=$('diag-view');view.className='diag-view';
- const group=typeof diagNode==='string'&&/^q[1-7]$/.test(diagNode)?'冒頭':/^q[89]$/.test(diagNode)?'構成':/^q1[012]$/.test(diagNode)?'企画':'';
- if(typeof diagNode==='number'){
-  const item=DATA.items.find(it=>it.no===diagNode);
-  view.innerHTML='<div class="diag-result" style="--diag-color:'+EDGE[item.g]+'"><p class="diag-number">試す改善策：'+item.no+'番</p><p class="diag-question">'+esc(item.text)+'</p></div><p>次の投稿では、この1か所を変えてみましょう。</p>';
- }else if(diagNode==='help'){
-  view.innerHTML='<div class="diag-result"><p class="diag-question">迷ったら、仮説検証FBサービスへ</p><p>仮説検証FBサービスは近日公開予定です。</p></div><p>自分の課題がはっきりしている人は、診断を使わずに改善策を選んでもOKです。</p>';
- }else{
-  const q=DIAG_QUESTIONS[diagNode];
-  view.innerHTML='<p class="diag-step">'+(group?'STEP 2　'+group+'のチェック':'STEP 1　Instagramのインサイトを開く')+'</p><p class="diag-question" id="diag-question">'+esc(q.text)+'</p>'+(diagNode==='start'?'<p>スキップ率は低いほど、冒頭が良い状態です。</p>':'')+'<div class="diag-actions" role="group" aria-labelledby="diag-question"><button type="button" data-answer="yes">Yes</button><button type="button" data-answer="no">No</button></div>';
-  view.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{diagHistory.push(diagNode);diagNode=q[b.dataset.answer];renderDiagnosis();});
- }
- if(diagHistory.length){
-  const back=document.createElement('button');back.type='button';back.className='diag-back';back.textContent='1つ前に戻る';back.onclick=()=>{diagNode=diagHistory.pop();renderDiagnosis()};view.append(back);
-  const reset=document.createElement('button');reset.type='button';reset.className='diag-back';reset.style.marginLeft='20px';reset.textContent='最初から診断する';reset.onclick=()=>{diagNode='start';diagHistory.length=0;renderDiagnosis()};view.append(reset);
- }
-}
-renderDiagnosis();
+const AV=["#e8c264","#f2a7b5","#8fc7e8","#a9e4bd","#d9c2f0"];
+function members(t){const list=[...t.mem].sort((a,b)=>b.visibleHits-a.visibleHits||b.week-a.week||a.i-b.i),w=list.filter(m=>m.week).length;
+ return `<div class="panel"><div class="mini"><div><b>${count(t)}回</b>1万再生</div><div><b>${w} / ${t.size}人</b>今週投稿</div></div><ul class="mem">`+list.map(m=>`<li class="${m.week?"":"off"}"><span class="av" style="background:${AV[(m.i+t.k)%5]}">${esc(label(m).slice(-2))}</span><span class="nm">${esc(label(m))}</span>${m.visibleHits?`<span class="hit">1万 ×${m.visibleHits}</span>`:"<span></span>"}<span class="wk">${m.week?"今週 ✓":""}</span></li>`).join("")+"</ul></div>"}
+const crown=(a,b)=>`<svg class="crown" viewBox="0 0 48 36" aria-hidden="true"><path d="M4 30L2 8L15 18L24 3L33 18L46 8L44 30Z" fill="${a}" stroke="${b}" stroke-width="2.5" stroke-linejoin="round"/><rect x="4" y="30" width="40" height="5" rx="2" fill="${b}"/><circle cx="2.5" cy="7" r="2.5" fill="${a}"/><circle cx="24" cy="3" r="3" fill="${a}"/><circle cx="45.5" cy="7" r="2.5" fill="${a}"/></svg>`;
+const MEDAL={1:["#ffd66b","#a8741a"],2:["#e4e9ef","#7d8894"],3:["#e9b184","#8d5128"]};
+const names=t=>t.mem.filter(m=>m.visibleHits).sort((a,b)=>b.visibleHits-a.visibleHits).map(m=>`<span>${esc(m.name)}${"<i></i>".repeat(m.visibleHits)}</span>`).join("");
+function rank(){const s=[...teams].sort((a,b)=>count(b)-count(a)||a.k-b.k),max=count(s[0]);
+ $("rank").innerHTML=s.map(t=>{const c=count(t),p=1+teams.filter(x=>count(x)>c).length,o=open===t.n,tie=teams.filter(x=>count(x)===c).length>1;
+ const above=Math.min(...teams.map(count).filter(x=>x>c)),need=above-c+1;
+ const next=!c?"最初の1回を狙おう":p===1?(tie?"同点で首位！次の1回で単独トップ":`2位に${c-count(s[1])}回差でリード中`):p<=3?`1位まであと${max-c}回で並ぶ`:`あと${need}回で順位アップ`;
+ const meter=`<span class="meter"><span style="width:${max?c/max*100:0}%"></span></span>`,num=`<span class="cnt">${c}<small>回</small></span>`;
+ let btn;
+ if(c&&p===1)btn=`<button class="champ" aria-expanded="${o}" data-t="${t.n}"><span class="ribbon">${tie?"同率":"現在"} 第1位</span>${crown(...MEDAL[1])}<span class="tn">チーム ${t.n}</span>${num}<span class="next">${next}</span><span class="stars">${names(t)}</span><span class="more">${o?"閉じる":"メンバーを見る"}</span></button>`;
+ else if(c&&p<=3)btn=`<button class="medal" aria-expanded="${o}" data-t="${t.n}">${crown(...MEDAL[p])}<span class="info"><em>${tie?"同率":""}第${p}位</em><span class="tn">チーム ${t.n}</span><span class="next">${next}</span>${meter}</span>${num}<span class="chev">›</span></button>`;
+ else btn=`<button class="row" aria-expanded="${o}" data-t="${t.n}"><span class="pos">${c?p+"位":"－"}</span><span class="info"><span class="tn">チーム ${t.n}</span><span class="next">${next}</span>${meter}</span>${num}<span class="chev">›</span></button>`;
+ return `<div class="team${o?" open":""}${c&&p<=3?" p"+p:""}">${btn}${o?members(t):""}</div>`}).join("")}
+function pats(){$("pat").innerHTML=DATA.total?PH.map(([name,c])=>`<li><span>${esc(name)}</span><b>${c}回</b></li>`).join(""):"<li><span>1万再生が出ると、使ったパターンがここに並びます</span><b></b></li>"}
+function draw(){$("total").textContent=DATA.total;$("people").textContent=DATA.people;$("days").textContent=DATA.daysLeft;tree();rank();pats()}
+$("all").innerHTML=P.map(x=>`<li>${esc(x)}</li>`).join("");
+$("rank").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;open=open===b.dataset.t?null:b.dataset.t;rank()});
+function pick(e){const g=e.target.closest("[data-id]");if(!g)return;
+ /* 選んだ人の飾りをすべて金色に光らせる */
+ $("tree").querySelectorAll(".orn").forEach(o=>{o.classList.remove("new");o.classList.toggle("sel",o.dataset.id===g.dataset.id)});
+ who(wins.find(m=>m.id===g.dataset.id))}
+$("tree").addEventListener("click",pick);
+$("tree").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
+document.querySelectorAll(".cta button").forEach(b=>b.onclick=()=>{const url=b.dataset.f==="投稿報告フォーム"?DATA.forms.post:DATA.forms.result;location.href=url});
+init();draw();
 </script>
